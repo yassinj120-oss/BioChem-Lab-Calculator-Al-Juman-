@@ -2,749 +2,1596 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07569b">
-<title>BioChem Lab Calculator</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243e">
+
+  <title>BioChem Lab Calculator</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <style>
+    /* Professional UI foundation */
+    :root {
+      --primary: #1768ac;
+      --primary-dark: #0d3155;
+      --navy: #10243e;
+      --background: #f4f7fb;
+      --surface: #ffffff;
+      --border: #e4eaf1;
+      --text: #172b45;
+      --muted: #718096;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .professional-app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .professional-sidebar {
+      width: 250px;
+      background: var(--navy);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px;
+      flex-shrink: 0;
+    }
+
+    .professional-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px 28px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg,#38bdf8,#2563eb);
+      font-size: 24px;
+    }
+
+    .professional-brand h1 {
+      margin: 0;
+      font-size: 17px;
+      color: white;
+    }
+
+    .professional-brand small {
+      color: #9fb5ce;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+    }
+
+    .sidebar-label {
+      color: #8298b1;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin: 26px 12px 10px;
+    }
+
+    .professional-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .professional-nav button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      background: transparent;
+      color: #c8d6e5;
+      padding: 13px 14px;
+      border-radius: 11px;
+      text-align: left;
+      transition: .2s;
+    }
+
+    .professional-nav button:hover {
+      background: rgba(255,255,255,.08);
+      color: white;
+    }
+
+    .professional-nav button.active {
+      background: linear-gradient(90deg,#1d70c9,#145da9);
+      color: white;
+      box-shadow: 0 5px 18px rgba(0,0,0,.12);
+    }
+
+    .nav-symbol {
+      width: 24px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 16px 10px 0;
+      border-top: 1px solid rgba(255,255,255,.1);
+      color: #90a7c0;
+      font-size: 11px;
+    }
+
+    .app-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .professional-topbar {
+      min-height: 78px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      gap: 20px;
+    }
+
+    .topbar-title h2 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .topbar-title p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .system-ready {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .system-ready-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .professional-content {
+      padding: 28px;
+      max-width: 1600px;
+      margin: auto;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .hero-panel {
+      background: linear-gradient(120deg,#123b66,#1768ac);
+      color: white;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero-panel h1 {
+      margin: 0 0 10px;
+      font-size: 25px;
+    }
+
+    .hero-panel p {
+      margin: 0;
+      color: #d8e8f8;
+      max-width: 600px;
+    }
+
+    .hero-lab-icon {
+      font-size: 58px;
+      opacity: .9;
+    }
+
+    .professional-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 3px 12px rgba(16,36,62,.035);
+    }
+
+    .professional-grid {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      background: #eaf3ff;
+      color: var(--primary);
+    }
+
+    .stat-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 25px;
+      margin: 5px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 28px 0 15px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .section-header p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .quick-action-grid {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .quick-action {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      transition: .2s;
+    }
+
+    .quick-action:hover {
+      transform: translateY(-2px);
+      border-color: #b8d5f5;
+      box-shadow: 0 8px 20px rgba(23,104,172,.08);
+    }
+
+    .quick-action-icon {
+      font-size: 26px;
+      margin-bottom: 13px;
+      display: block;
+    }
+
+    .quick-action strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .quick-action small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 320px minmax(0,1fr);
+      gap: 20px;
+    }
+
+    .test-browser {
+      min-width: 0;
+    }
+
+    .test-browser-header {
+      margin-bottom: 18px;
+    }
+
+    .test-browser-header h2 {
+      margin: 0 0 5px;
+    }
+
+    .test-browser-header p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(23,104,172,.1);
+    }
+
+    .category-list {
+      margin: 15px 0;
+    }
+
+    .test-list {
+      max-height: 520px;
+      overflow: auto;
+    }
+
+    .calculation-workspace {
+      min-width: 0;
+    }
+
+    .test-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .test-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #eaf3ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .test-header h2 {
+      margin: 0;
+    }
+
+    .test-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .test-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .meta-box {
+      padding: 15px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .meta-box small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .meta-box strong {
+      font-size: 14px;
+    }
+
+    .form-section {
+      margin: 24px 0;
+    }
+
+    .form-section h3 {
+      margin: 0 0 15px;
+      font-size: 15px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--text);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(23,104,172,.08);
+    }
+
+    .method-section {
+      padding: 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 20px 0;
+    }
+
+    .method-section h3 {
+      margin-top: 0;
+    }
+
+    .blank-section {
+      padding: 18px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .danger-button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .primary-button {
+      background: var(--primary);
+      color: white;
+    }
+
+    .primary-button:hover {
+      background: #10558e;
+    }
+
+    .secondary-button {
+      background: #eaf3ff;
+      color: var(--primary);
+      border: 1px solid #d4e5f7;
+    }
+
+    .danger-button {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .result-panel {
+      display: none;
+      background: linear-gradient(135deg,#eff8ff,#ffffff);
+      border: 1px solid #c9e2f7;
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 24px;
+    }
+
+    .result-panel.show {
+      display: block;
+    }
+
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .result-top h3 {
+      margin: 0;
+    }
+
+    .result-main {
+      margin: 24px 0;
+    }
+
+    .result-main strong {
+      font-size: 42px;
+      color: var(--primary-dark);
+    }
+
+    .result-main span {
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .result-status {
+      display: inline-flex;
+      padding: 7px 12px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .result-status.normal {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .result-status.high {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .result-status.low {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .result-reference {
+      border-top: 1px solid #d9e8f4;
+      padding-top: 14px;
+    }
+
+    .result-reference small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    th {
+      color: var(--muted);
+      background: #f8fafc;
+      font-weight: 700;
+    }
+
+    .notification {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--navy);
+      color: white;
+      padding: 14px 18px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.15);
+      z-index: 9999;
+    }
+
+    @media (max-width: 1100px) {
+      .professional-grid,
+      .quick-action-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+
+      .workspace-grid {
+        grid-template-columns: 280px minmax(0,1fr);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .professional-sidebar {
+        width: 75px;
+        padding: 15px 8px;
+      }
+
+      .professional-brand {
+        justify-content: center;
+        padding: 0 0 20px;
+      }
+
+      .professional-brand .brand-text,
+      .professional-nav button span:not(.nav-symbol),
+      .sidebar-label,
+      .sidebar-footer {
+        display: none;
+      }
+
+      .professional-nav button {
+        justify-content: center;
+        padding: 14px 8px;
+      }
+
+      .professional-content {
+        padding: 16px;
+      }
+
+      .professional-topbar {
+        padding: 14px 16px;
+      }
+
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        padding: 22px;
+      }
+
+      .hero-panel h1 {
+        font-size: 21px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .professional-grid,
+      .quick-action-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-actions .system-ready {
+        display: none;
+      }
+
+      .hero-lab-icon {
+        display: none;
+      }
+
+      .result-main strong {
+        font-size: 32px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div id="app">
 
-<header class="app-titlebar">
-  <div class="app-title">
-    <div class="logo-mark">🧪</div>
-    <div>
-      <strong>BioChem Lab Calculator</strong>
-      <span>v1.0</span>
-    </div>
-  </div>
-  <button class="icon-button" id="fullscreenBtn">⛶</button>
-</header>
+<div class="professional-app">
 
-<header class="hero-banner">
-  <div class="hero-content">
-    <div class="hero-logo">🧪</div>
-    <div class="hero-text">
-      <h1>BioChem Lab Calculator</h1>
-      <p>Biochemistry Results from Spectrophotometer</p>
-    </div>
-  </div>
-  <div class="hero-decoration">
-    <span>LABORATORY</span>
-    <span>ANALYSIS</span>
-  </div>
-</header>
+  <!-- SIDEBAR -->
 
-<div class="app-layout">
+  <aside class="professional-sidebar">
 
-<aside class="sidebar">
+    <div class="professional-brand">
+      <div class="brand-mark">🧪</div>
 
-  <div class="sidebar-brand">
-    <div class="sidebar-logo">🧪</div>
-    <div>
-      <h2>BioChem Lab</h2>
-      <h3>Calculator</h3>
-      <small>Biochemistry Results from Spectrophotometer</small>
-    </div>
-  </div>
-
-  <nav class="sidebar-navigation">
-
-    <button class="nav-item active" data-page="dashboard">
-      <span class="nav-icon">⌂</span>
-      <span class="nav-label">Home Dashboard</span>
-    </button>
-
-    <button class="nav-item" data-page="calculator">
-      <span class="nav-icon">▦</span>
-      <span class="nav-label">Calculate Test Result</span>
-    </button>
-
-    <button class="nav-item" data-page="tests">
-      <span class="nav-icon">⚗</span>
-      <span class="nav-label">Test Management</span>
-    </button>
-
-    <button class="nav-item" data-page="standards">
-      <span class="nav-icon">▤</span>
-      <span class="nav-label">Standards & Factors</span>
-    </button>
-
-    <button class="nav-item" data-page="history">
-      <span class="nav-icon">▣</span>
-      <span class="nav-label">Results History</span>
-    </button>
-
-    <button class="nav-item" data-page="reports">
-      <span class="nav-icon">▤</span>
-      <span class="nav-label">Reports & Printing</span>
-    </button>
-
-    <button class="nav-item" data-page="settings">
-      <span class="nav-icon">⚙</span>
-      <span class="nav-label">Settings</span>
-    </button>
-
-    <button class="nav-item" data-page="backup">
-      <span class="nav-icon">☁</span>
-      <span class="nav-label">Backup / Restore</span>
-    </button>
-
-    <button class="nav-item" data-page="about">
-      <span class="nav-icon">ⓘ</span>
-      <span class="nav-label">About Application</span>
-    </button>
-
-  </nav>
-
-  <div class="sidebar-decoration">
-    <div class="flask-decoration">⚗</div>
-    <div class="sidebar-caption">LABORATORY<br>CALCULATIONS</div>
-  </div>
-
-</aside>
-
-<main class="main-content">
-
-<!-- DASHBOARD -->
-<section class="page active" id="page-dashboard">
-
-  <div class="page-header">
-    <div>
-      <h1>Welcome to BioChem Lab Calculator</h1>
-      <p>Laboratory calculation and management system</p>
-    </div>
-    <div class="page-header-icon">🧪</div>
-  </div>
-
-  <div class="dashboard-welcome">
-    <h2>Laboratory Calculations</h2>
-    <p>
-      Calculate biochemical test results, manage tests, kits,
-      standards, factors and laboratory records.
-    </p>
-  </div>
-
-  <div class="dashboard-cards">
-
-    <div class="dashboard-card card-calculator">
-      <div class="card-icon">▦</div>
-      <h3>Calculate Test Result</h3>
-      <p>Enter absorbance readings and calculate test results.</p>
-      <button class="card-button" data-go="calculator">
-        Start Calculation →
-      </button>
-    </div>
-
-    <div class="dashboard-card card-standards">
-      <div class="card-icon">▤</div>
-      <h3>Standards & Factors</h3>
-      <p>Manage standards, factors, kits and calculation methods.</p>
-      <button class="card-button" data-go="standards">
-        Manage Data →
-      </button>
-    </div>
-
-    <div class="dashboard-card card-tests">
-      <div class="card-icon">⚗</div>
-      <h3>Test Management</h3>
-      <p>Add, edit, organize and manage laboratory tests.</p>
-      <button class="card-button" data-go="tests">
-        Manage Tests →
-      </button>
-    </div>
-
-    <div class="dashboard-card card-history">
-      <div class="card-icon">▤</div>
-      <h3>Results History</h3>
-      <p>Search, review and print previous calculations.</p>
-      <button class="card-button" data-go="history">
-        View History →
-      </button>
-    </div>
-
-  </div>
-
-  <div class="dashboard-bottom">
-
-    <div class="statistics-panel">
-      <div class="section-heading">
-        <h3>Quick Statistics</h3>
-      </div>
-
-      <div class="statistics-grid">
-
-        <div class="stat-box stat-tests">
-          <span class="stat-icon">⚗</span>
-          <strong id="statTests">0</strong>
-          <small>Available Tests</small>
-        </div>
-
-        <div class="stat-box stat-kits">
-          <span class="stat-icon">▤</span>
-          <strong id="statKits">0</strong>
-          <small>Saved Kits</small>
-        </div>
-
-        <div class="stat-box stat-results">
-          <span class="stat-icon">✓</span>
-          <strong id="statResults">0</strong>
-          <small>Calculated Results</small>
-        </div>
-
+      <div class="brand-text">
+        <h1>BioChem Lab</h1>
+        <small>CALCULATION SYSTEM</small>
       </div>
     </div>
 
-    <div class="recent-panel">
-      <div class="section-heading">
-        <h3>Recent Tests</h3>
-      </div>
-      <div id="recentTests" class="recent-tests">
-        <div class="empty-state">No calculations yet</div>
-      </div>
-    </div>
+    <p class="sidebar-label">WORKSPACE</p>
 
-  </div>
+    <nav class="professional-nav">
 
-</section>
-
-<!-- CALCULATOR -->
-<section class="page" id="page-calculator">
-
-  <div class="page-header">
-    <div>
-      <h1>Calculate Test Result</h1>
-      <p>Enter spectrophotometer readings and calculate the final result</p>
-    </div>
-    <div class="page-header-icon">▦</div>
-  </div>
-
-  <div class="calculator-layout">
-
-    <section class="calculator-panel test-selection-panel">
-
-      <div class="panel-heading">
-        <h2>Test Selection</h2>
-      </div>
-
-      <div class="search-box">
-        <input type="search" id="testSearch" placeholder="Search test...">
-        <span>⌕</span>
-      </div>
-
-      <div id="testCategories" class="test-categories"></div>
-
-      <div id="testList" class="test-list"></div>
-
-    </section>
-
-    <section class="calculator-panel calculation-panel">
-
-      <div class="panel-heading">
-        <h2>Test Information</h2>
-      </div>
-
-      <div id="selectedTestInfo" class="selected-test-info">
-        <div class="empty-state">
-          Select a test from the test list
-        </div>
-      </div>
-
-      <div class="panel-heading reading-heading">
-        <h2>Spectrophotometer Readings</h2>
-      </div>
-
-      <div class="readings-grid">
-
-        <label class="reading-field">
-          <span>Sample Absorbance</span>
-          <input type="number" step="any" id="sampleAbsorbance" placeholder="0.000">
-        </label>
-
-        <label class="reading-field">
-          <span>Standard Absorbance</span>
-          <input type="number" step="any" id="standardAbsorbance" placeholder="0.000">
-        </label>
-
-        <label class="reading-field">
-          <span>Blank Absorbance</span>
-          <input type="number" step="any" id="blankAbsorbance" value="0.000">
-        </label>
-
-      </div>
-
-      <div class="result-display">
-        <div class="result-icon">✓</div>
-        <div class="result-title">
-          <span>Final Result</span>
-          <small>RESULT</small>
-        </div>
-        <div id="finalResult" class="result-value">—</div>
-      </div>
-
-      <div class="calculator-actions">
-
-        <button class="btn-primary" id="calculateResultBtn">
-          ▦ Calculate Result
-        </button>
-
-        <button class="btn-secondary" id="clearCalculatorBtn">
-          ↻ Clear
-        </button>
-
-        <button class="btn-success" id="saveResultBtn">
-          ✓ Save Result
-        </button>
-
-      </div>
-
-    </section>
-
-    <section class="calculator-panel kit-panel">
-
-      <div class="panel-heading">
-        <h2>Kit Information</h2>
-      </div>
-
-      <div id="kitSelection" class="kit-selection">
-        <div class="empty-state">
-          Select a test to view its available kits
-        </div>
-      </div>
-
-      <div class="kit-details" id="kitDetails"></div>
-
-    </section>
-
-  </div>
-
-  <section class="quick-tests-panel">
-    <div class="section-heading">
-      <h3>Quick Tests</h3>
-    </div>
-    <div id="quickTests" class="quick-tests"></div>
-  </section>
-
-</section>
-
-<!-- TEST MANAGEMENT -->
-<section class="page" id="page-tests">
-
-  <div class="page-header">
-    <div>
-      <h1>Test Management</h1>
-      <p>Add, edit, delete and organize laboratory tests</p>
-    </div>
-    <div class="page-header-icon">⚗</div>
-  </div>
-
-  <div class="management-layout">
-
-    <section class="management-panel">
-
-      <div class="panel-heading">
-        <h2>Test List</h2>
-        <span id="testsCount" class="count-badge">0</span>
-      </div>
-
-      <div class="search-box">
-        <input id="managementTestSearch" placeholder="Search tests...">
-      </div>
-
-      <div id="managementTestList" class="management-test-list"></div>
-
-      <button class="btn-success full-width" id="addNewTestBtn">
-        + Add New Test
+      <button class="active" data-page="dashboard">
+        <span class="nav-symbol">▦</span>
+        <span>Dashboard</span>
       </button>
 
-    </section>
+      <button data-page="calculator">
+        <span class="nav-symbol">🧮</span>
+        <span>Calculator</span>
+      </button>
 
-    <section class="management-panel">
+      <button data-page="tests">
+        <span class="nav-symbol">🧪</span>
+        <span>Test Database</span>
+      </button>
 
-      <div class="panel-heading">
-        <h2>Test Settings</h2>
+      <button data-page="standards">
+        <span class="nav-symbol">⚙</span>
+        <span>Standards & Factors</span>
+      </button>
+
+      <button data-page="history">
+        <span class="nav-symbol">◷</span>
+        <span>History</span>
+      </button>
+
+    </nav>
+
+    <p class="sidebar-label">TOOLS</p>
+
+    <nav class="professional-nav">
+
+      <button data-page="dilution">
+        <span class="nav-symbol">💧</span>
+        <span>Dilution</span>
+      </button>
+
+      <button data-page="units">
+        <span class="nav-symbol">⇄</span>
+        <span>Unit Converter</span>
+      </button>
+
+      <button data-page="kit-info">
+        <span class="nav-symbol">📄</span>
+        <span>Kit Information</span>
+      </button>
+
+      <button data-page="settings">
+        <span class="nav-symbol">⚙</span>
+        <span>Settings</span>
+      </button>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>● System Ready</p>
+      <small>BioChem Lab Calculator v1.0</small>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <main class="app-main">
+
+    <header class="professional-topbar">
+
+      <div class="topbar-title">
+        <h2 id="pageTitle">Dashboard</h2>
+        <p id="pageSubtitle">Laboratory calculation workspace</p>
       </div>
 
-      <form id="testForm">
+      <div class="topbar-actions">
+        <div class="system-ready">
+          <span class="system-ready-dot"></span>
+          System Ready
+        </div>
+      </div>
 
-        <input type="hidden" id="editingTestId">
+    </header>
 
-        <label class="form-field">
-          <span>Test Name</span>
-          <input id="testName" required>
-        </label>
+    <div class="professional-content">
 
-        <label class="form-field">
-          <span>Category</span>
-          <select id="testCategory"></select>
-        </label>
+      <!-- DASHBOARD -->
 
-        <label class="form-field">
-          <span>Calculation Method</span>
-          <select id="testMethod"></select>
-        </label>
+      <section class="page-section active" id="dashboardPage">
 
-        <label class="form-field">
-          <span>Unit</span>
-          <input id="testUnit">
-        </label>
+        <div class="hero-panel">
+          <div>
+            <h1>Laboratory Calculation Center</h1>
+            <p>
+              Manage biochemical tests, standards, factors,
+              calculations and laboratory records in one workspace.
+            </p>
+          </div>
 
-        <label class="form-field">
-          <span>Default Standard Concentration</span>
-          <input type="number" step="any" id="testStandard">
-        </label>
-
-        <label class="form-field">
-          <span>Default Factor</span>
-          <input type="number" step="any" id="testFactor">
-        </label>
-
-        <label class="form-field">
-          <span>Decimal Places</span>
-          <input type="number" min="0" max="10" id="testDecimals" value="2">
-        </label>
-
-        <label class="form-field">
-          <span>Notes</span>
-          <textarea id="testNotes" rows="3"></textarea>
-        </label>
-
-        <div class="form-actions">
-          <button type="submit" class="btn-primary">Save Test</button>
-          <button type="button" class="btn-secondary" id="cancelTestEdit">Cancel</button>
+          <div class="hero-lab-icon">🧪</div>
         </div>
 
-      </form>
+        <div class="professional-grid">
 
-    </section>
+          <div class="professional-card stat-card">
+            <div class="stat-icon">🧪</div>
+            <div>
+              <small>Total Tests</small>
+              <strong id="totalTestsCount">0</strong>
+            </div>
+          </div>
 
-  </div>
+          <div class="professional-card stat-card">
+            <div class="stat-icon">🧮</div>
+            <div>
+              <small>Calculations</small>
+              <strong id="totalCalculationsCount">0</strong>
+            </div>
+          </div>
 
-</section>
+          <div class="professional-card stat-card">
+            <div class="stat-icon">⚙</div>
+            <div>
+              <small>Configured Tests</small>
+              <strong id="configuredTestsCount">0</strong>
+            </div>
+          </div>
 
-<!-- STANDARDS -->
-<section class="page" id="page-standards">
+          <div class="professional-card stat-card">
+            <div class="stat-icon">📊</div>
+            <div>
+              <small>Recent Activity</small>
+              <strong id="recentActivityCount">0</strong>
+            </div>
+          </div>
 
-  <div class="page-header">
-    <div>
-      <h1>Standards & Factors Manager</h1>
-      <p>Manage test standards, kits, factors and calculation settings</p>
-    </div>
-    <div class="page-header-icon">▤</div>
-  </div>
-
-  <div class="standards-layout">
-
-    <section class="standards-panel">
-
-      <div class="panel-heading">
-        <h2>Test Selection</h2>
-      </div>
-
-      <input id="standardTestSearch" class="search-input" placeholder="Search test...">
-
-      <div id="standardTestList" class="standard-test-list"></div>
-
-    </section>
-
-    <section class="standards-panel standards-editor">
-
-      <div class="panel-heading">
-        <h2 id="standardEditorTitle">Select a Test</h2>
-      </div>
-
-      <form id="kitForm">
-
-        <input type="hidden" id="editingKitId">
-
-        <label class="form-field">
-          <span>Kit Name</span>
-          <input id="kitName" placeholder="e.g. Kit A - Human">
-        </label>
-
-        <label class="form-field">
-          <span>Calculation Method</span>
-          <select id="kitMethod"></select>
-        </label>
-
-        <label class="form-field">
-          <span>Standard Concentration</span>
-          <input type="number" step="any" id="kitStandard">
-        </label>
-
-        <label class="form-field">
-          <span>Unit</span>
-          <input id="kitUnit">
-        </label>
-
-        <label class="form-field">
-          <span>Factor</span>
-          <input type="number" step="any" id="kitFactor">
-        </label>
-
-        <label class="form-field">
-          <span>Decimal Places</span>
-          <input type="number" min="0" max="10" id="kitDecimals" value="2">
-        </label>
-
-        <label class="form-field">
-          <span>Method / Notes</span>
-          <textarea id="kitNotes" rows="3"></textarea>
-        </label>
-
-        <div class="form-actions">
-          <button class="btn-primary" type="submit">Save Kit</button>
-          <button class="btn-secondary" type="button" id="cancelKitEdit">Cancel</button>
         </div>
 
-      </form>
+        <div class="section-header">
+          <div>
+            <h2>Quick Actions</h2>
+            <p>Access your laboratory tools</p>
+          </div>
+        </div>
 
-    </section>
+        <div class="quick-action-grid">
 
-    <section class="standards-panel kits-panel">
+          <button class="quick-action" data-page="calculator">
+            <span class="quick-action-icon">🧮</span>
+            <strong>New Calculation</strong>
+            <small>Calculate biochemical results</small>
+          </button>
 
-      <div class="panel-heading">
-        <h2>Saved Kits</h2>
-      </div>
+          <button class="quick-action" data-page="tests">
+            <span class="quick-action-icon">🧪</span>
+            <strong>Test Database</strong>
+            <small>Browse laboratory tests</small>
+          </button>
 
-      <div id="savedKits"></div>
+          <button class="quick-action" data-page="standards">
+            <span class="quick-action-icon">⚙</span>
+            <strong>Standards & Factors</strong>
+            <small>Configure test calculations</small>
+          </button>
 
-    </section>
+          <button class="quick-action" data-page="history">
+            <span class="quick-action-icon">📋</span>
+            <strong>Calculation History</strong>
+            <small>Review previous results</small>
+          </button>
 
-  </div>
+        </div>
 
-</section>
+        <div class="section-header">
+          <div>
+            <h2>Recent Calculations</h2>
+            <p>Latest laboratory calculations</p>
+          </div>
+        </div>
 
-<!-- HISTORY -->
-<section class="page" id="page-history">
+        <div class="professional-card">
+          <div id="dashboardRecentHistory">
+            <div class="empty-state">
+              No calculations recorded yet.
+            </div>
+          </div>
+        </div>
 
-  <div class="page-header">
-    <div>
-      <h1>Results History</h1>
-      <p>Review and search saved laboratory calculations</p>
+      </section>
+
+      <!-- CALCULATOR -->
+
+      <section class="page-section" id="calculatorPage">
+
+        <div class="workspace-grid">
+
+          <!-- TEST LIST -->
+
+          <div class="professional-card test-browser">
+
+            <div class="test-browser-header">
+              <h2>Test Selection</h2>
+              <p>Search and select an analyte</p>
+            </div>
+
+            <input
+              class="search-input"
+              type="search"
+              id="testSearch"
+              placeholder="Search test..."
+            >
+
+            <div id="categoryList" class="category-list"></div>
+
+            <div id="testSearchResults" class="test-list"></div>
+
+          </div>
+
+          <!-- CALCULATION -->
+
+          <div class="professional-card calculation-workspace">
+
+            <div class="empty-state" id="emptyCalculatorState">
+              <h2>Select a Laboratory Test</h2>
+              <p>Select a test from the database to begin.</p>
+            </div>
+
+            <div id="calculationPanel" class="calculation-panel empty">
+
+              <div class="test-header">
+                <div class="test-avatar">🧪</div>
+
+                <div>
+                  <h2 id="selectedTestName">Select Test</h2>
+                  <p>
+                    <span id="selectedTestCategory"></span>
+                    ·
+                    <span id="selectedTestMethod"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="test-meta-grid">
+
+                <div class="meta-box">
+                  <small>Unit</small>
+                  <strong id="selectedTestUnit">--</strong>
+                </div>
+
+                <div class="meta-box">
+                  <small>Reference Range</small>
+                  <strong id="selectedTestReference">--</strong>
+                </div>
+
+              </div>
+
+              <div class="form-section">
+
+                <h3>Calculation Method</h3>
+
+                <div class="form-group">
+                  <select id="calculationMethod">
+                    <option value="standard">Standard Method</option>
+                    <option value="factor">Factor Method</option>
+                    <option value="kinetic">Kinetic Method</option>
+                  </select>
+                </div>
+
+              </div>
+
+              <!-- COMMON SAMPLE ABSORBANCE -->
+
+              <div class="form-section">
+
+                <h3>Sample Measurement</h3>
+
+                <div class="form-grid">
+
+                  <div class="form-group">
+                    <label>Sample Absorbance</label>
+
+                    <input
+                      id="sampleAbsorbance"
+                      type="number"
+                      step="any"
+                      placeholder="Enter absorbance"
+                    >
+                  </div>
+
+                  <div class="form-group">
+                    <label>Blank Absorbance</label>
+
+                    <input
+                      id="blankValue"
+                      type="number"
+                      step="any"
+                      placeholder="Optional"
+                    >
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- STANDARD -->
+
+              <div id="standardMethodSection" class="method-section">
+
+                <h3>Standard Method</h3>
+
+                <div class="form-grid">
+
+                  <div class="form-group">
+                    <label>Standard Absorbance</label>
+
+                    <input
+                      id="standardAbsorbance"
+                      type="number"
+                      step="any"
+                      placeholder="Standard Abs"
+                    >
+                  </div>
+
+                  <div class="form-group">
+                    <label>Standard Concentration</label>
+
+                    <input
+                      id="standardConcentration"
+                      type="number"
+                      step="any"
+                      placeholder="Standard concentration"
+                    >
+                  </div>
+
+                  <div class="form-group">
+                    <label>Standard Blank</label>
+
+                    <input
+                      id="standardBlank"
+                      type="number"
+                      step="any"
+                      placeholder="Optional"
+                    >
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- FACTOR -->
+
+              <div id="factorMethodSection" class="method-section">
+
+                <h3>Factor Method</h3>
+
+                <div class="form-group">
+                  <label>Factor</label>
+
+                  <input
+                    id="factorValue"
+                    type="number"
+                    step="any"
+                    placeholder="Enter factor"
+                  >
+                </div>
+
+              </div>
+
+              <!-- KINETIC -->
+
+              <div id="kineticMethodSection" class="method-section">
+
+                <h3>Kinetic Method</h3>
+
+                <div class="form-grid">
+
+                  <div class="form-group">
+                    <label>Absorbance 1</label>
+
+                    <input
+                      id="absorbance1"
+                      type="number"
+                      step="any"
+                      placeholder="Reading 1"
+                    >
+                  </div>
+
+                  <div class="form-group">
+                    <label>Absorbance 2</label>
+
+                    <input
+                      id="absorbance2"
+                      type="number"
+                      step="any"
+                      placeholder="Reading 2"
+                    >
+                  </div>
+
+                  <div class="form-group">
+                    <label>Time (Minutes)</label>
+
+                    <input
+                      id="timeMinutes"
+                      type="number"
+                      step="any"
+                      placeholder="Time interval"
+                    >
+                  </div>
+
+                  <div class="form-group">
+                    <label>Kinetic Factor</label>
+
+                    <input
+                      id="kineticFactor"
+                      type="number"
+                      step="any"
+                      placeholder="Factor"
+                    >
+                  </div>
+
+                  <div class="form-group">
+                    <label>Reaction Direction</label>
+
+                    <select id="kineticDirection">
+                      <option value="increase">Increase</option>
+                      <option value="decrease">Decrease</option>
+                    </select>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- BLANK CORRECTION -->
+
+              <div class="blank-section">
+
+                <label class="checkbox-row">
+                  <input id="useBlankCorrection" type="checkbox">
+                  Apply Blank Correction
+                </label>
+
+                <small>
+                  Enable only when required by the test method.
+                </small>
+
+              </div>
+
+              <!-- ACTIONS -->
+
+              <div class="action-row">
+
+                <button
+                  id="calculateButton"
+                  class="primary-button"
+                  type="button"
+                >
+                  Calculate Result
+                </button>
+
+                <button
+                  id="saveTestSettings"
+                  class="secondary-button"
+                  type="button"
+                >
+                  Save Test Settings
+                </button>
+
+              </div>
+
+              <!-- RESULT -->
+
+              <div id="resultPanel" class="result-panel">
+
+                <div class="result-top">
+                  <h3>Calculated Result</h3>
+                  <span id="resultStatus" class="result-status"></span>
+                </div>
+
+                <div class="result-main">
+                  <strong id="resultValue">--</strong>
+                  <span id="resultUnit"></span>
+                </div>
+
+                <div class="result-reference">
+                  <small>Reference Range</small>
+                  <strong id="resultReference">--</strong>
+                </div>
+
+                <div class="result-reference">
+                  <small>Formula</small>
+                  <p id="resultFormula"></p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- TEST DATABASE -->
+
+      <section class="page-section" id="testsPage">
+
+        <div class="section-header">
+          <div>
+            <h2>Laboratory Test Database</h2>
+            <p>Search and browse available tests</p>
+          </div>
+        </div>
+
+        <div class="professional-card">
+
+          <input
+            id="databaseSearch"
+            class="search-input"
+            type="search"
+            placeholder="Search tests..."
+          >
+
+          <div id="databaseTestList" class="test-database-grid"></div>
+
+        </div>
+
+      </section>
+
+      <!-- STANDARDS -->
+
+      <section class="page-section" id="standardsPage">
+
+        <div class="section-header">
+          <div>
+            <h2>Standards & Factors</h2>
+            <p>Manage calculation parameters for individual tests</p>
+          </div>
+        </div>
+
+        <div class="professional-card">
+
+          <input
+            id="standardsSearch"
+            class="search-input"
+            type="search"
+            placeholder="Search tests..."
+          >
+
+          <div class="table-container">
+            <table class="standards-table">
+              <thead>
+                <tr>
+                  <th>Test</th>
+                  <th>Method</th>
+                  <th>Standard</th>
+                  <th>Standard Abs</th>
+                  <th>Factor</th>
+                  <th>Unit</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="standardsTableBody"></tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- HISTORY -->
+
+      <section class="page-section" id="historyPage">
+
+        <div class="section-header">
+          <div>
+            <h2>Calculation History</h2>
+            <p>Saved laboratory calculations</p>
+          </div>
+
+          <button id="clearHistory" class="danger-button">
+            Clear History
+          </button>
+        </div>
+
+        <div class="professional-card">
+
+          <input
+            id="historySearch"
+            class="search-input"
+            type="search"
+            placeholder="Search history..."
+          >
+
+          <div id="historyList"></div>
+
+        </div>
+
+      </section>
+
+      <!-- DILUTION -->
+
+      <section class="page-section" id="dilutionPage">
+
+        <div class="section-header">
+          <div>
+            <h2>Dilution Calculator</h2>
+            <p>Calculate corrected results and solution preparation</p>
+          </div>
+        </div>
+
+        <div class="professional-card">
+
+          <h3>Result Dilution Correction</h3>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label>Measured Result</label>
+              <input
+                id="dilutionMeasuredResult"
+                type="number"
+                step="any"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Dilution Factor</label>
+              <input
+                id="dilutionFactor"
+                type="number"
+                step="any"
+                value="1"
+              >
+            </div>
+
+          </div>
+
+          <button
+            id="calculateDilutionButton"
+            class="primary-button"
+          >
+            Calculate
+          </button>
+
+          <div id="dilutionResultPanel" class="result-panel">
+            <h3>Final Result</h3>
+            <strong id="dilutionResult">--</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- UNIT CONVERTER -->
+
+      <section class="page-section" id="unitsPage">
+
+        <div class="section-header">
+          <div>
+            <h2>Unit Converter</h2>
+            <p>Biochemical concentration conversion</p>
+          </div>
+        </div>
+
+        <div class="professional-card">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label>Analyte</label>
+
+              <select id="conversionTest">
+                <option value="glucose">Glucose</option>
+                <option value="cholesterol">Cholesterol</option>
+                <option value="triglycerides">Triglycerides</option>
+                <option value="urea">Urea</option>
+                <option value="creatinine">Creatinine</option>
+                <option value="uricAcid">Uric Acid</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Value</label>
+
+              <input
+                id="conversionValue"
+                type="number"
+                step="any"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Conversion</label>
+
+              <select id="conversionType">
+                <option value="mg/dL_to_mmol/L">mg/dL → mmol/L</option>
+                <option value="mmol/L_to_mg/dL">mmol/L → mg/dL</option>
+                <option value="mg/dL_to_umol/L">mg/dL → µmol/L</option>
+                <option value="umol/L_to_mg/dL">µmol/L → mg/dL</option>
+              </select>
+            </div>
+
+          </div>
+
+          <button id="convertUnitsButton" class="primary-button">
+            Convert
+          </button>
+
+          <div class="result-panel show">
+            <h3>Converted Result</h3>
+            <strong id="conversionResult">--</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- KIT INFORMATION -->
+
+      <section class="page-section" id="kit-infoPage">
+
+        <div class="section-header">
+          <div>
+            <h2>Kit Information</h2>
+            <p>Store kit documentation and method notes</p>
+          </div>
+        </div>
+
+        <div class="professional-card">
+
+          <div class="form-group">
+            <label>Upload Kit Insert</label>
+
+            <input
+              id="kitFileInput"
+              type="file"
+              accept="image/*,.pdf"
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Kit Information & Notes</label>
+
+            <textarea
+              id="kitNotes"
+              rows="8"
+              placeholder="Manufacturer, catalog number, wavelength, incubation, reagent preparation, calculation method..."
+            ></textarea>
+          </div>
+
+          <button id="saveKitNotes" class="primary-button">
+            Save Kit Notes
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- SETTINGS -->
+
+      <section class="page-section" id="settingsPage">
+
+        <div class="section-header">
+          <div>
+            <h2>Application Settings</h2>
+            <p>Configure application behavior</p>
+          </div>
+        </div>
+
+        <div class="professional-card">
+
+          <div class="form-group">
+            <label>Decimal Places</label>
+
+            <select id="decimalPlaces">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+
+          <label class="checkbox-row">
+            <input
+              id="settingsBlankCorrection"
+              type="checkbox"
+            >
+            Default Blank Correction
+          </label>
+
+          <button id="saveAppSettings" class="primary-button">
+            Save Settings
+          </button>
+
+          <hr>
+
+          <h3>Backup & Restore</h3>
+
+          <button id="exportDataButton" class="secondary-button">
+            Export Backup
+          </button>
+
+          <button id="importDataButton" class="secondary-button">
+            Import Backup
+          </button>
+
+          <input
+            id="importBackupFile"
+            type="file"
+            accept=".json"
+            hidden
+          >
+
+        </div>
+
+      </section>
+
     </div>
-    <div class="page-header-icon">▤</div>
-  </div>
 
-  <section class="content-panel">
+  </main>
 
-    <div class="history-toolbar">
-      <input id="historySearch" placeholder="Search results...">
-
-      <select id="historyTestFilter">
-        <option value="">All Tests</option>
-      </select>
-
-      <button class="btn-secondary" id="exportHistoryBtn">Export</button>
-    </div>
-
-    <div class="table-container">
-      <table id="historyTable">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Date</th>
-            <th>Test</th>
-            <th>Kit</th>
-            <th>Sample</th>
-            <th>Standard</th>
-            <th>Result</th>
-            <th>Unit</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="historyTableBody"></tbody>
-      </table>
-    </div>
-
-  </section>
-
-</section>
-
-<!-- REPORTS -->
-<section class="page" id="page-reports">
-
-  <div class="page-header">
-    <div>
-      <h1>Reports & Printing</h1>
-      <p>Export calculation records and laboratory reports</p>
-    </div>
-    <div class="page-header-icon">▤</div>
-  </div>
-
-  <section class="content-panel">
-
-    <div class="report-actions">
-      <button class="btn-primary" id="printReportBtn">Print Report</button>
-      <button class="btn-secondary" id="exportCSVBtn">Export CSV</button>
-      <button class="btn-secondary" id="exportPDFBtn">Save PDF</button>
-    </div>
-
-    <div id="reportPreview" class="report-preview">
-      Select a report or record to preview.
-    </div>
-
-  </section>
-
-</section>
-
-<!-- SETTINGS -->
-<section class="page" id="page-settings">
-
-  <div class="page-header">
-    <div>
-      <h1>Settings</h1>
-      <p>Application preferences and configuration</p>
-    </div>
-    <div class="page-header-icon">⚙</div>
-  </div>
-
-  <section class="content-panel">
-
-    <div class="settings-grid">
-
-      <label class="form-field">
-        <span>Application Name</span>
-        <input id="settingAppName" value="BioChem Lab Calculator">
-      </label>
-
-      <label class="form-field">
-        <span>Default Decimal Places</span>
-        <select id="settingDecimals">
-          <option>0</option>
-          <option>1</option>
-          <option selected>2</option>
-          <option>3</option>
-          <option>4</option>
-        </select>
-      </label>
-
-      <label class="form-field">
-        <span>Default Calculation Method</span>
-        <select id="settingMethod"></select>
-      </label>
-
-      <label class="form-field">
-        <span>Interface Theme</span>
-        <select id="settingTheme">
-          <option value="blue">Medical Blue</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
-
-    </div>
-
-    <button class="btn-primary" id="saveSettingsBtn">Save Settings</button>
-
-  </section>
-
-</section>
-
-<!-- BACKUP -->
-<section class="page" id="page-backup">
-
-  <div class="page-header">
-    <div>
-      <h1>Backup / Restore</h1>
-      <p>Backup or restore your application data</p>
-    </div>
-    <div class="page-header-icon">☁</div>
-  </div>
-
-  <section class="content-panel">
-
-    <div class="backup-grid">
-
-      <div class="backup-card">
-        <h2>Backup Data</h2>
-        <p>Download a backup containing tests, kits and saved results.</p>
-        <button class="btn-primary" id="backupBtn">Download Backup</button>
-      </div>
-
-      <div class="backup-card">
-        <h2>Restore Data</h2>
-        <p>Restore application data from a previously saved backup.</p>
-        <input type="file" id="restoreFile" accept=".json">
-        <button class="btn-success" id="restoreBtn">Restore Backup</button>
-      </div>
-
-    </div>
-
-  </section>
-
-</section>
-
-<!-- ABOUT -->
-<section class="page" id="page-about">
-
-  <div class="page-header">
-    <div>
-      <h1>About BioChem Lab Calculator</h1>
-      <p>Laboratory calculation toolkit</p>
-    </div>
-    <div class="page-header-icon">ⓘ</div>
-  </div>
-
-  <section class="content-panel about-content">
-
-    <div class="about-logo">🧪</div>
-
-    <h2>BioChem Lab Calculator</h2>
-
-    <p>Biochemistry Results from Spectrophotometer</p>
-
-    <p>
-      A laboratory calculation application designed to assist
-      in calculating biochemical test results using spectrophotometer
-      readings, standards, factors and kit-specific methods.
-    </p>
-
-    <div class="about-version">Version 1.0</div>
-
-  </section>
-
-</section>
-
-</main>
 </div>
 
-<footer class="status-bar">
+<div id="notificationContainer"></div>
 
-  <div class="status-item">
-    <span>👤</span>
-    <span>Admin</span>
-  </div>
-
-  <div class="status-item">
-    <span>⚗</span>
-    <span id="footerTestCount">0 Tests</span>
-  </div>
-
-  <div class="status-item">
-    <span>▤</span>
-    <span id="footerKitCount">0 Kits</span>
-  </div>
-
-  <div class="status-item status-current">
-    <span>✓</span>
-    <span id="footerCurrentTest">Ready</span>
-  </div>
-
-  <div class="status-item">
-    <span>📅</span>
-    <span id="currentDateTime"></span>
-  </div>
-
-</footer>
-
-</div>
-
-<div id="toast" class="toast"></div>
-
-<script src="data.js"></script>
-<script src="main.js"></script>
+<script type="module" src="./main.js"></script>
 
 </body>
 </html>
