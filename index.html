@@ -1,13 +1,750 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#102a43" />
-  <title>BioChem Lab Calculator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07569b">
+<title>BioChem Lab Calculator</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div id="app"></div>
-  <script type="module" src="/src/main.js"></script>
+<div id="app">
+
+<header class="app-titlebar">
+  <div class="app-title">
+    <div class="logo-mark">🧪</div>
+    <div>
+      <strong>BioChem Lab Calculator</strong>
+      <span>v1.0</span>
+    </div>
+  </div>
+  <button class="icon-button" id="fullscreenBtn">⛶</button>
+</header>
+
+<header class="hero-banner">
+  <div class="hero-content">
+    <div class="hero-logo">🧪</div>
+    <div class="hero-text">
+      <h1>BioChem Lab Calculator</h1>
+      <p>Biochemistry Results from Spectrophotometer</p>
+    </div>
+  </div>
+  <div class="hero-decoration">
+    <span>LABORATORY</span>
+    <span>ANALYSIS</span>
+  </div>
+</header>
+
+<div class="app-layout">
+
+<aside class="sidebar">
+
+  <div class="sidebar-brand">
+    <div class="sidebar-logo">🧪</div>
+    <div>
+      <h2>BioChem Lab</h2>
+      <h3>Calculator</h3>
+      <small>Biochemistry Results from Spectrophotometer</small>
+    </div>
+  </div>
+
+  <nav class="sidebar-navigation">
+
+    <button class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">⌂</span>
+      <span class="nav-label">Home Dashboard</span>
+    </button>
+
+    <button class="nav-item" data-page="calculator">
+      <span class="nav-icon">▦</span>
+      <span class="nav-label">Calculate Test Result</span>
+    </button>
+
+    <button class="nav-item" data-page="tests">
+      <span class="nav-icon">⚗</span>
+      <span class="nav-label">Test Management</span>
+    </button>
+
+    <button class="nav-item" data-page="standards">
+      <span class="nav-icon">▤</span>
+      <span class="nav-label">Standards & Factors</span>
+    </button>
+
+    <button class="nav-item" data-page="history">
+      <span class="nav-icon">▣</span>
+      <span class="nav-label">Results History</span>
+    </button>
+
+    <button class="nav-item" data-page="reports">
+      <span class="nav-icon">▤</span>
+      <span class="nav-label">Reports & Printing</span>
+    </button>
+
+    <button class="nav-item" data-page="settings">
+      <span class="nav-icon">⚙</span>
+      <span class="nav-label">Settings</span>
+    </button>
+
+    <button class="nav-item" data-page="backup">
+      <span class="nav-icon">☁</span>
+      <span class="nav-label">Backup / Restore</span>
+    </button>
+
+    <button class="nav-item" data-page="about">
+      <span class="nav-icon">ⓘ</span>
+      <span class="nav-label">About Application</span>
+    </button>
+
+  </nav>
+
+  <div class="sidebar-decoration">
+    <div class="flask-decoration">⚗</div>
+    <div class="sidebar-caption">LABORATORY<br>CALCULATIONS</div>
+  </div>
+
+</aside>
+
+<main class="main-content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="page-dashboard">
+
+  <div class="page-header">
+    <div>
+      <h1>Welcome to BioChem Lab Calculator</h1>
+      <p>Laboratory calculation and management system</p>
+    </div>
+    <div class="page-header-icon">🧪</div>
+  </div>
+
+  <div class="dashboard-welcome">
+    <h2>Laboratory Calculations</h2>
+    <p>
+      Calculate biochemical test results, manage tests, kits,
+      standards, factors and laboratory records.
+    </p>
+  </div>
+
+  <div class="dashboard-cards">
+
+    <div class="dashboard-card card-calculator">
+      <div class="card-icon">▦</div>
+      <h3>Calculate Test Result</h3>
+      <p>Enter absorbance readings and calculate test results.</p>
+      <button class="card-button" data-go="calculator">
+        Start Calculation →
+      </button>
+    </div>
+
+    <div class="dashboard-card card-standards">
+      <div class="card-icon">▤</div>
+      <h3>Standards & Factors</h3>
+      <p>Manage standards, factors, kits and calculation methods.</p>
+      <button class="card-button" data-go="standards">
+        Manage Data →
+      </button>
+    </div>
+
+    <div class="dashboard-card card-tests">
+      <div class="card-icon">⚗</div>
+      <h3>Test Management</h3>
+      <p>Add, edit, organize and manage laboratory tests.</p>
+      <button class="card-button" data-go="tests">
+        Manage Tests →
+      </button>
+    </div>
+
+    <div class="dashboard-card card-history">
+      <div class="card-icon">▤</div>
+      <h3>Results History</h3>
+      <p>Search, review and print previous calculations.</p>
+      <button class="card-button" data-go="history">
+        View History →
+      </button>
+    </div>
+
+  </div>
+
+  <div class="dashboard-bottom">
+
+    <div class="statistics-panel">
+      <div class="section-heading">
+        <h3>Quick Statistics</h3>
+      </div>
+
+      <div class="statistics-grid">
+
+        <div class="stat-box stat-tests">
+          <span class="stat-icon">⚗</span>
+          <strong id="statTests">0</strong>
+          <small>Available Tests</small>
+        </div>
+
+        <div class="stat-box stat-kits">
+          <span class="stat-icon">▤</span>
+          <strong id="statKits">0</strong>
+          <small>Saved Kits</small>
+        </div>
+
+        <div class="stat-box stat-results">
+          <span class="stat-icon">✓</span>
+          <strong id="statResults">0</strong>
+          <small>Calculated Results</small>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="recent-panel">
+      <div class="section-heading">
+        <h3>Recent Tests</h3>
+      </div>
+      <div id="recentTests" class="recent-tests">
+        <div class="empty-state">No calculations yet</div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CALCULATOR -->
+<section class="page" id="page-calculator">
+
+  <div class="page-header">
+    <div>
+      <h1>Calculate Test Result</h1>
+      <p>Enter spectrophotometer readings and calculate the final result</p>
+    </div>
+    <div class="page-header-icon">▦</div>
+  </div>
+
+  <div class="calculator-layout">
+
+    <section class="calculator-panel test-selection-panel">
+
+      <div class="panel-heading">
+        <h2>Test Selection</h2>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="testSearch" placeholder="Search test...">
+        <span>⌕</span>
+      </div>
+
+      <div id="testCategories" class="test-categories"></div>
+
+      <div id="testList" class="test-list"></div>
+
+    </section>
+
+    <section class="calculator-panel calculation-panel">
+
+      <div class="panel-heading">
+        <h2>Test Information</h2>
+      </div>
+
+      <div id="selectedTestInfo" class="selected-test-info">
+        <div class="empty-state">
+          Select a test from the test list
+        </div>
+      </div>
+
+      <div class="panel-heading reading-heading">
+        <h2>Spectrophotometer Readings</h2>
+      </div>
+
+      <div class="readings-grid">
+
+        <label class="reading-field">
+          <span>Sample Absorbance</span>
+          <input type="number" step="any" id="sampleAbsorbance" placeholder="0.000">
+        </label>
+
+        <label class="reading-field">
+          <span>Standard Absorbance</span>
+          <input type="number" step="any" id="standardAbsorbance" placeholder="0.000">
+        </label>
+
+        <label class="reading-field">
+          <span>Blank Absorbance</span>
+          <input type="number" step="any" id="blankAbsorbance" value="0.000">
+        </label>
+
+      </div>
+
+      <div class="result-display">
+        <div class="result-icon">✓</div>
+        <div class="result-title">
+          <span>Final Result</span>
+          <small>RESULT</small>
+        </div>
+        <div id="finalResult" class="result-value">—</div>
+      </div>
+
+      <div class="calculator-actions">
+
+        <button class="btn-primary" id="calculateResultBtn">
+          ▦ Calculate Result
+        </button>
+
+        <button class="btn-secondary" id="clearCalculatorBtn">
+          ↻ Clear
+        </button>
+
+        <button class="btn-success" id="saveResultBtn">
+          ✓ Save Result
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="calculator-panel kit-panel">
+
+      <div class="panel-heading">
+        <h2>Kit Information</h2>
+      </div>
+
+      <div id="kitSelection" class="kit-selection">
+        <div class="empty-state">
+          Select a test to view its available kits
+        </div>
+      </div>
+
+      <div class="kit-details" id="kitDetails"></div>
+
+    </section>
+
+  </div>
+
+  <section class="quick-tests-panel">
+    <div class="section-heading">
+      <h3>Quick Tests</h3>
+    </div>
+    <div id="quickTests" class="quick-tests"></div>
+  </section>
+
+</section>
+
+<!-- TEST MANAGEMENT -->
+<section class="page" id="page-tests">
+
+  <div class="page-header">
+    <div>
+      <h1>Test Management</h1>
+      <p>Add, edit, delete and organize laboratory tests</p>
+    </div>
+    <div class="page-header-icon">⚗</div>
+  </div>
+
+  <div class="management-layout">
+
+    <section class="management-panel">
+
+      <div class="panel-heading">
+        <h2>Test List</h2>
+        <span id="testsCount" class="count-badge">0</span>
+      </div>
+
+      <div class="search-box">
+        <input id="managementTestSearch" placeholder="Search tests...">
+      </div>
+
+      <div id="managementTestList" class="management-test-list"></div>
+
+      <button class="btn-success full-width" id="addNewTestBtn">
+        + Add New Test
+      </button>
+
+    </section>
+
+    <section class="management-panel">
+
+      <div class="panel-heading">
+        <h2>Test Settings</h2>
+      </div>
+
+      <form id="testForm">
+
+        <input type="hidden" id="editingTestId">
+
+        <label class="form-field">
+          <span>Test Name</span>
+          <input id="testName" required>
+        </label>
+
+        <label class="form-field">
+          <span>Category</span>
+          <select id="testCategory"></select>
+        </label>
+
+        <label class="form-field">
+          <span>Calculation Method</span>
+          <select id="testMethod"></select>
+        </label>
+
+        <label class="form-field">
+          <span>Unit</span>
+          <input id="testUnit">
+        </label>
+
+        <label class="form-field">
+          <span>Default Standard Concentration</span>
+          <input type="number" step="any" id="testStandard">
+        </label>
+
+        <label class="form-field">
+          <span>Default Factor</span>
+          <input type="number" step="any" id="testFactor">
+        </label>
+
+        <label class="form-field">
+          <span>Decimal Places</span>
+          <input type="number" min="0" max="10" id="testDecimals" value="2">
+        </label>
+
+        <label class="form-field">
+          <span>Notes</span>
+          <textarea id="testNotes" rows="3"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Save Test</button>
+          <button type="button" class="btn-secondary" id="cancelTestEdit">Cancel</button>
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+</section>
+
+<!-- STANDARDS -->
+<section class="page" id="page-standards">
+
+  <div class="page-header">
+    <div>
+      <h1>Standards & Factors Manager</h1>
+      <p>Manage test standards, kits, factors and calculation settings</p>
+    </div>
+    <div class="page-header-icon">▤</div>
+  </div>
+
+  <div class="standards-layout">
+
+    <section class="standards-panel">
+
+      <div class="panel-heading">
+        <h2>Test Selection</h2>
+      </div>
+
+      <input id="standardTestSearch" class="search-input" placeholder="Search test...">
+
+      <div id="standardTestList" class="standard-test-list"></div>
+
+    </section>
+
+    <section class="standards-panel standards-editor">
+
+      <div class="panel-heading">
+        <h2 id="standardEditorTitle">Select a Test</h2>
+      </div>
+
+      <form id="kitForm">
+
+        <input type="hidden" id="editingKitId">
+
+        <label class="form-field">
+          <span>Kit Name</span>
+          <input id="kitName" placeholder="e.g. Kit A - Human">
+        </label>
+
+        <label class="form-field">
+          <span>Calculation Method</span>
+          <select id="kitMethod"></select>
+        </label>
+
+        <label class="form-field">
+          <span>Standard Concentration</span>
+          <input type="number" step="any" id="kitStandard">
+        </label>
+
+        <label class="form-field">
+          <span>Unit</span>
+          <input id="kitUnit">
+        </label>
+
+        <label class="form-field">
+          <span>Factor</span>
+          <input type="number" step="any" id="kitFactor">
+        </label>
+
+        <label class="form-field">
+          <span>Decimal Places</span>
+          <input type="number" min="0" max="10" id="kitDecimals" value="2">
+        </label>
+
+        <label class="form-field">
+          <span>Method / Notes</span>
+          <textarea id="kitNotes" rows="3"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">Save Kit</button>
+          <button class="btn-secondary" type="button" id="cancelKitEdit">Cancel</button>
+        </div>
+
+      </form>
+
+    </section>
+
+    <section class="standards-panel kits-panel">
+
+      <div class="panel-heading">
+        <h2>Saved Kits</h2>
+      </div>
+
+      <div id="savedKits"></div>
+
+    </section>
+
+  </div>
+
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="page-history">
+
+  <div class="page-header">
+    <div>
+      <h1>Results History</h1>
+      <p>Review and search saved laboratory calculations</p>
+    </div>
+    <div class="page-header-icon">▤</div>
+  </div>
+
+  <section class="content-panel">
+
+    <div class="history-toolbar">
+      <input id="historySearch" placeholder="Search results...">
+
+      <select id="historyTestFilter">
+        <option value="">All Tests</option>
+      </select>
+
+      <button class="btn-secondary" id="exportHistoryBtn">Export</button>
+    </div>
+
+    <div class="table-container">
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Test</th>
+            <th>Kit</th>
+            <th>Sample</th>
+            <th>Standard</th>
+            <th>Result</th>
+            <th>Unit</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="historyTableBody"></tbody>
+      </table>
+    </div>
+
+  </section>
+
+</section>
+
+<!-- REPORTS -->
+<section class="page" id="page-reports">
+
+  <div class="page-header">
+    <div>
+      <h1>Reports & Printing</h1>
+      <p>Export calculation records and laboratory reports</p>
+    </div>
+    <div class="page-header-icon">▤</div>
+  </div>
+
+  <section class="content-panel">
+
+    <div class="report-actions">
+      <button class="btn-primary" id="printReportBtn">Print Report</button>
+      <button class="btn-secondary" id="exportCSVBtn">Export CSV</button>
+      <button class="btn-secondary" id="exportPDFBtn">Save PDF</button>
+    </div>
+
+    <div id="reportPreview" class="report-preview">
+      Select a report or record to preview.
+    </div>
+
+  </section>
+
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="page-settings">
+
+  <div class="page-header">
+    <div>
+      <h1>Settings</h1>
+      <p>Application preferences and configuration</p>
+    </div>
+    <div class="page-header-icon">⚙</div>
+  </div>
+
+  <section class="content-panel">
+
+    <div class="settings-grid">
+
+      <label class="form-field">
+        <span>Application Name</span>
+        <input id="settingAppName" value="BioChem Lab Calculator">
+      </label>
+
+      <label class="form-field">
+        <span>Default Decimal Places</span>
+        <select id="settingDecimals">
+          <option>0</option>
+          <option>1</option>
+          <option selected>2</option>
+          <option>3</option>
+          <option>4</option>
+        </select>
+      </label>
+
+      <label class="form-field">
+        <span>Default Calculation Method</span>
+        <select id="settingMethod"></select>
+      </label>
+
+      <label class="form-field">
+        <span>Interface Theme</span>
+        <select id="settingTheme">
+          <option value="blue">Medical Blue</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+
+    </div>
+
+    <button class="btn-primary" id="saveSettingsBtn">Save Settings</button>
+
+  </section>
+
+</section>
+
+<!-- BACKUP -->
+<section class="page" id="page-backup">
+
+  <div class="page-header">
+    <div>
+      <h1>Backup / Restore</h1>
+      <p>Backup or restore your application data</p>
+    </div>
+    <div class="page-header-icon">☁</div>
+  </div>
+
+  <section class="content-panel">
+
+    <div class="backup-grid">
+
+      <div class="backup-card">
+        <h2>Backup Data</h2>
+        <p>Download a backup containing tests, kits and saved results.</p>
+        <button class="btn-primary" id="backupBtn">Download Backup</button>
+      </div>
+
+      <div class="backup-card">
+        <h2>Restore Data</h2>
+        <p>Restore application data from a previously saved backup.</p>
+        <input type="file" id="restoreFile" accept=".json">
+        <button class="btn-success" id="restoreBtn">Restore Backup</button>
+      </div>
+
+    </div>
+
+  </section>
+
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="page-about">
+
+  <div class="page-header">
+    <div>
+      <h1>About BioChem Lab Calculator</h1>
+      <p>Laboratory calculation toolkit</p>
+    </div>
+    <div class="page-header-icon">ⓘ</div>
+  </div>
+
+  <section class="content-panel about-content">
+
+    <div class="about-logo">🧪</div>
+
+    <h2>BioChem Lab Calculator</h2>
+
+    <p>Biochemistry Results from Spectrophotometer</p>
+
+    <p>
+      A laboratory calculation application designed to assist
+      in calculating biochemical test results using spectrophotometer
+      readings, standards, factors and kit-specific methods.
+    </p>
+
+    <div class="about-version">Version 1.0</div>
+
+  </section>
+
+</section>
+
+</main>
+</div>
+
+<footer class="status-bar">
+
+  <div class="status-item">
+    <span>👤</span>
+    <span>Admin</span>
+  </div>
+
+  <div class="status-item">
+    <span>⚗</span>
+    <span id="footerTestCount">0 Tests</span>
+  </div>
+
+  <div class="status-item">
+    <span>▤</span>
+    <span id="footerKitCount">0 Kits</span>
+  </div>
+
+  <div class="status-item status-current">
+    <span>✓</span>
+    <span id="footerCurrentTest">Ready</span>
+  </div>
+
+  <div class="status-item">
+    <span>📅</span>
+    <span id="currentDateTime"></span>
+  </div>
+
+</footer>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+
 </body>
 </html>
